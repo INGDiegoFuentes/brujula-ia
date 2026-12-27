@@ -71,6 +71,29 @@ a{color:#315d80}.copy-mini{background:#e8edf1;color:#3b5364;border-radius:6px}
 .result-model-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:9px 0}.result-model-line h3{margin:0!important}.result-model-line .model-effort{font-size:19px}
 @media(max-width:850px){.start-meta{grid-template-columns:1fr}.execution-focus{padding:9px 12px}.execution-focus strong,.start-meta .execution-focus strong{font-size:17px}}
 @media(max-width:480px){.model-focus{padding:10px 11px}.quick-result{padding:10px 11px}.model-line strong,.start-meta .model-line strong,.quick-result .model-line strong{font-size:22px;letter-spacing:-.4px}.quick-result .btn{width:100%}.model-effort{font-size:16px}.quick-result-main{flex-basis:100%}}
+
+/* Ventanas de la aplicación, accesibles y coherentes con la interfaz. */
+.action-dialog{border:1px solid #d4dfe6;border-radius:16px;padding:0;width:min(490px,calc(100% - 32px));max-width:calc(100% - 32px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;background:#fff;color:#203748;box-shadow:0 22px 64px #20394b33;overflow:auto}
+.action-dialog::backdrop{background:#23384870;backdrop-filter:blur(2px)}
+.action-dialog[open]{animation:dialog-in 150ms ease-out}
+.action-form{margin:0;padding:24px;display:grid;gap:19px}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.dialog-head>div{min-width:0}
+.dialog-head h2{font-size:23px;font-weight:750;line-height:1.24;letter-spacing:-.45px;margin:0 0 7px;color:#233e52;overflow-wrap:anywhere}
+.dialog-head p{font-size:14px;line-height:1.52;color:#526370;margin:0;overflow-wrap:anywhere}
+.dialog-close{background:#f2f5f7;border:1px solid #e0e7eb;border-radius:8px;color:#476073;width:38px;height:38px;flex:0 0 38px;font:28px/1 system-ui,sans-serif;display:grid;place-items:center;padding:0;cursor:pointer}
+.dialog-close:hover{background:#e7eef2}.dialog-close:focus-visible,.dialog-actions .btn:focus-visible{outline:3px solid #93b2c8;outline-offset:3px}
+.dialog-body{display:grid;gap:12px}.dialog-body:has(> [hidden]:first-child):has(> [hidden]:last-child){display:none}.action-dialog [hidden]{display:none!important}
+.dialog-field{margin:0;gap:7px}.dialog-field label{font-size:14px;color:#29465a;font-weight:700}.dialog-field input{border:1px solid #aebfca;min-height:48px;border-radius:9px;font-size:16px;padding:11px 13px}.dialog-field input:focus{border-color:#527c9a;outline:3px solid #b9d0df66;outline-offset:1px}.dialog-field input[aria-invalid=true]{border-color:#ac5250;outline-color:#e2b3b455}
+.dialog-error{color:#8c3436;font-size:13px;line-height:1.45;margin:0}
+.dialog-warning{background:#fbf4e6;border:1px solid #e8d6b2;border-left:3px solid #b58c4e;border-radius:7px;padding:11px 13px;font-size:13px;line-height:1.5;color:#725225;margin:0;overflow-wrap:anywhere}
+.dialog-actions{display:flex;align-items:stretch;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding-top:15px;border-top:1px solid #e7ecef}
+.dialog-actions .btn{min-height:45px;padding:11px 19px}
+.dialog-actions .btn.modal-danger{background:#993f40;color:white;border:1px solid #993f40}
+.dialog-actions .btn.modal-warning{background:#856020;color:white;border:1px solid #856020}
+@keyframes dialog-in{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.action-dialog[open]{animation:none}}
+@media(max-width:460px){.action-form{padding:18px;gap:16px}.dialog-head h2{font-size:21px}.dialog-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:8px}.dialog-actions .btn{padding:9px 8px;min-height:46px}.dialog-close{width:35px;height:35px;flex-basis:35px}}
 </style>
 </head>
 <body>
@@ -104,7 +127,16 @@ a{color:#315d80}.copy-mini{background:#e8edf1;color:#3b5364;border-radius:6px}
 <section id="catalog" class="panel" role="tabpanel"><div class="card"><div class="section-head"><div><h2>Guía de modelos</h2><p>Todos los modelos identificados en tus opciones de ChatGPT. La disponibilidad puede variar por cuenta.</p></div></div><div class="table-wrap"><table><thead><tr><th>Modelo</th><th>Cuándo elegirlo</th><th>Nivel sugerido</th></tr></thead><tbody id="modelCatalog"></tbody></table></div><div class="notice">Instantánea en chats de texto no consume la cuota compartida, sujeto a controles de uso y límites de archivos. No se asegura el consumo de otros modelos ni de servicios externos.</div><div class="catalog-group"><h3>Herramientas complementarias</h3><div id="toolCatalog" class="tool-grid"></div></div><div class="catalog-group"><h3>Fuentes para comprobar cambios</h3><p class="small">Referencia de recomendaciones: 27 de diciembre de 2026. Revisa los selectores y planes vigentes antes de asumir límites.</p><ul><li><a href="https://help.openai.com/es-419/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits" target="_blank" rel="noopener noreferrer">OpenAI — Cuota compartida</a></li><li><a href="https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI — Selección de modelos</a></li><li><a href="https://help.openai.com/es-es/articles/20001733-bringing-chat-and-work-together-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI — Posiciones del selector Predeterminado</a></li><li><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">Claude Code — documentación oficial</a></li><li><a href="https://geminicli.com/docs/cli/model/" target="_blank" rel="noopener noreferrer">Gemini CLI — selección de modelos</a></li></ul></div></div></section>
 <section id="data" class="panel" role="tabpanel"><div class="card"><div class="section-head"><div><h2>Gestionar almacenamiento</h2><p>Los proyectos se conservan en el navegador y se pueden exportar o eliminar.</p></div></div><div class="notice">No hay sincronización entre dispositivos. No uses este almacenamiento para secretos o expedientes con datos personales. Cualquier persona con acceso al mismo navegador puede ver los perfiles.</div><div class="row"><button id="exportData" class="btn primary">Exportar respaldo JSON</button><button id="importData" class="btn secondary">Importar respaldo JSON</button><input id="manualImport" type="file" accept=".json,application/json" hidden></div><hr style="border:none;border-top:1px solid var(--line);margin:24px 0"><h3>Eliminar información</h3><p class="sub">Exporta primero si necesitas conservar tu trabajo.</p><div class="row"><button id="deleteProfile" class="btn danger">Eliminar persona y proyectos</button><button id="clearData" class="btn danger">Borrar todos los datos locales</button></div><p id="dataSummary" class="small"></p></div></section>
 </div></main>
-<footer class="wrap footer">Brújula IA · Versión 1.3 · Decisiones orientativas, sin conexión a tus cuentas de IA.</footer><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="actionDialog" class="action-dialog" aria-labelledby="actionTitle" aria-describedby="actionDescription">
+<form id="actionForm" class="action-form" novalidate>
+<div class="dialog-head"><div><h2 id="actionTitle"></h2><p id="actionDescription"></p></div><button id="actionClose" class="dialog-close" type="button" aria-label="Cerrar ventana">×</button></div>
+<div class="dialog-body">
+<div class="field dialog-field" id="actionField" hidden><label for="actionInput" id="actionLabel"></label><input id="actionInput" type="text" autocomplete="off" spellcheck="true" aria-describedby="actionError" /><p id="actionError" class="dialog-error" role="alert" hidden></p></div>
+<p class="dialog-warning" id="actionWarning" hidden></p>
+</div>
+<div class="dialog-actions"><button type="button" class="btn outline" id="actionCancel">Cancelar</button><button type="submit" class="btn primary" id="actionSubmit">Continuar</button></div>
+</form></dialog>
+<footer class="wrap footer">Brújula IA · Versión 1.4 · Decisiones orientativas, sin conexión a tus cuentas de IA.</footer><div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
 const STORE="brujula-ia-v1", $=id=>document.getElementById(id);
@@ -331,8 +363,41 @@ function preparePowerShell(){
 }
 function shortLevel(r){return ["Instantánea","Ligero","Medio","Medio"][r.rank]}
 function updatePowerShellPanel(r){r=r||recommendation();const blocked=r.exhausted;$("psModelFocus").classList.toggle("quota-alert",blocked);$("psModelName").textContent=blocked?"GPT-6.2 Sol":"GPT-6.3 Astra";$("psModelLevel").textContent=blocked?"Instantánea":"Medio";$("psModelNote").textContent=blocked?"Cuota agotada según tu registro. Solo prepara información; espera Astra Medio para la revisión crítica.":r.limited?"Cuota registrada baja. Reserva Astra Medio para comprobar SQL y permisos; Alto solo si la revisión lo exige.":"Razonamiento avanzado para revisar SQL y permisos. Usa Alto solo si está disponible y la revisión lo exige.";const on=project().presetKey===PS_PRESET;const panel=$("inicio-powershell");panel.classList.toggle("active",on);$("startPowerShell").textContent=on?"Sesión seleccionada":"Preparar sesión";$("powerShellState").textContent=on?"Proyecto local seleccionado. Copia el prompt y pégalo en el chat que ya tiene el historial.":"Prepara un proyecto local y abre el chat donde ya trabajas. No se ejecutan comandos ni se conecta a una base de datos."}
-function addProfile(){const name=prompt("Nombre de la persona o espacio:");if(name===null||!name.trim())return;const p=newProfile(name.trim().slice(0,60));state.profiles.push(p);state.activeProfile=p.id;save();renderAll();toast("Persona creada")}
-function createProject(){const name=prompt("Nombre del nuevo proyecto:");if(name===null||!name.trim())return;const p=profile(),j=newProjectData(name.trim().slice(0,120));p.projects.push(j);p.active=j.id;save();renderAll();selectTab("recommend");toast("Proyecto creado")}
+let actionOptions=null;
+let actionOpener=null;
+function showActionDialog(options){
+  const dialog=$("actionDialog"),input=$("actionInput"),button=$("actionSubmit"),error=$("actionError");
+  if(dialog.open)return;
+  actionOptions=options;actionOpener=document.activeElement;
+  $("actionTitle").textContent=options.title;
+  $("actionDescription").textContent=options.description;
+  $("actionField").hidden=!options.field;
+  $("actionLabel").textContent=options.field||"";
+  input.value=options.value||"";input.placeholder=options.placeholder||"";input.maxLength=options.max||120;input.required=!!options.field;input.removeAttribute("aria-invalid");
+  error.hidden=true;error.textContent="";
+  $("actionWarning").hidden=!options.warning;$("actionWarning").textContent=options.warning||"";
+  button.textContent=options.confirm||"Continuar";button.classList.toggle("modal-danger",options.tone==="danger");button.classList.toggle("modal-warning",options.tone==="warning");button.disabled=false;
+  dialog.showModal();
+  (options.field?input:$("actionCancel")).focus();
+}
+function closeActionDialog(){
+  const dialog=$("actionDialog"),opener=actionOpener;actionOptions=null;actionOpener=null;
+  if(dialog.open)dialog.close();
+  if(opener&&opener.isConnected!==false&&typeof opener.focus==="function")opener.focus({preventScroll:true});
+}
+$("actionClose").onclick=closeActionDialog;$("actionCancel").onclick=closeActionDialog;
+$("actionDialog").addEventListener("cancel",e=>{e.preventDefault();closeActionDialog()});
+$("actionInput").addEventListener("input",()=>{$("actionInput").removeAttribute("aria-invalid");$("actionError").hidden=true});
+$("actionForm").onsubmit=e=>{
+  e.preventDefault();const options=actionOptions;if(!options)return;
+  const value=$("actionInput").value.trim();
+  if(options.field&&!value){$("actionInput").setAttribute("aria-invalid","true");$("actionError").textContent="Escribe un nombre para continuar.";$("actionError").hidden=false;$("actionInput").focus();return}
+  closeActionDialog();
+  try{options.action(options.field?value.slice(0,options.max||120):undefined)}catch(err){toast("No se completó la acción: "+(err?.message||"Error desconocido"))}
+};
+function addProfile(){showActionDialog({title:"Nueva persona",description:"Crea un espacio independiente para organizar sus proyectos y actividades en este navegador.",field:"Nombre de la persona",placeholder:"Ej. Diego, mi hermano, estudio…",max:60,confirm:"Crear persona",action:name=>{const p=newProfile(name);state.profiles.push(p);state.activeProfile=p.id;save();renderAll();toast("Persona creada")}})}
+
+function createProject(){const owner=profile();showActionDialog({title:"Nuevo proyecto",description:"Crea un proyecto para "+owner.name+". Podrás guardar avances, recomendaciones y verificaciones.",field:"Nombre del proyecto",placeholder:"Ej. Seguridad Vial, trabajo UNAD…",max:120,confirm:"Crear proyecto",action:name=>{const j=newProjectData(name);owner.projects.push(j);owner.active=j.id;save();renderAll();selectTab("recommend");toast("Proyecto creado")}})}
 $("profile").onchange=()=>{state.activeProfile=$("profile").value;save();renderAll()};
 $("project").onchange=()=>{profile().active=$("project").value;save();renderAll()};
 $("addProfile").onclick=addProfile;$("newProject").onclick=createProject;$("newProject2").onclick=createProject;
@@ -349,14 +414,14 @@ $("clearCustom").onclick=()=>{project().customTask="";project().customHint="";ch
 const bound={projectTitle:"title",projectGoal:"goal",projectNotes:"notes",projectStatus:"status",projectDue:"due",rubric:"rubric"};
 Object.entries(bound).forEach(([id,key])=>{$(id).addEventListener("input",()=>{project()[key]=$(id).value;changed();if(key==="title")renderSidebar();$("projectSave").textContent="Última actualización: "+dateFmt(project().updated)});$(id).addEventListener("change",()=>{if(key==="title"&&!project().title.trim()){project().title="Sin título";changed();$(id).value=project().title;renderSidebar()}if(tab==="projects")renderProjects()})});
 $("copyProject").onclick=()=>copy([profile().name+" · "+project().title,"Estado: "+project().status,"Fecha objetivo: "+(project().due||"Sin definir"),"Objetivo: "+project().goal,"Avance: "+project().notes,planText()].join("\n"));
-$("deleteProject").onclick=()=>{const p=profile(),j=project();if(!confirm('¿Eliminar el proyecto "'+j.title+'" del navegador?'))return;p.projects=p.projects.filter(x=>x.id!==j.id);if(!p.projects.length)p.projects.push(newProjectData("Sin título"));p.active=p.projects[0].id;save();renderAll();toast("Proyecto eliminado")};
+$("deleteProject").onclick=()=>{const p=profile(),j=project();showActionDialog({title:"Eliminar proyecto",description:'Vas a eliminar “'+j.title+'” y sus avances de este navegador.',warning:"Esta acción no se puede deshacer desde Brújula IA. Si lo necesitas, exporta un respaldo antes de continuar.",confirm:"Eliminar proyecto",tone:"danger",action:()=>{p.projects=p.projects.filter(x=>x.id!==j.id);if(!p.projects.length)p.projects.push(newProjectData("Sin título"));p.active=p.projects[0].id;save();renderAll();toast("Proyecto eliminado")}})};
 $("copyAudit").onclick=()=>copy(["Audita el proyecto: "+project().title,"Actividad: "+task().name,"Rúbrica: "+(project().rubric||"[Pega los criterios]"),"Criterios de verificación:",...allChecks().map(([id,n,d])=>(project().checks[id]?"[Verificado] ":"[Pendiente] ")+n+": "+d),"Devuelve una matriz de criterio, evidencia, estado, corrección y prioridad. Identifica faltantes; no asignes una nota real ni inventes evidencia. Respeta las reglas académicas y los permisos."].join("\n"));
-$("resetQuality").onclick=()=>{if(!confirm("¿Restablecer las verificaciones de este proyecto?"))return;project().checks={};changed();renderQuality()};
+$("resetQuality").onclick=()=>{const j=project();showActionDialog({title:"Restablecer verificaciones",description:'Las verificaciones de “'+j.title+'” volverán a estar pendientes.',warning:"No se eliminarán el proyecto, sus notas ni otros avances.",confirm:"Restablecer",tone:"warning",action:()=>{j.checks={};changed();renderQuality();toast("Verificaciones restablecidas")}})};
 $("exportData").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=el("a");a.href=url;a.download="brujula-ia-respaldo-"+new Date().toISOString().slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Respaldo exportado")};
 $("importData").onclick=()=>$("manualImport").click();
-$("manualImport").onchange=async()=>{const f=$("manualImport").files[0];$("manualImport").value="";if(!f)return;try{if(f.size>5*1024*1024)throw Error("El archivo supera 5 MB");const data=JSON.parse(await f.text());if(!validImport(data))throw Error("Formato de respaldo no válido");if(!confirm("Importar reemplazará los proyectos de este navegador. ¿Continuar?"))return;state=normalise(data);save();renderAll();toast("Respaldo importado")}catch(e){toast("No se importó: "+e.message)}};
-$("deleteProfile").onclick=()=>{if(!confirm('¿Eliminar "'+profile().name+'" y todos sus proyectos de este navegador?'))return;state.profiles=state.profiles.filter(p=>p.id!==state.activeProfile);if(!state.profiles.length)state.profiles.push(newProfile("Mi espacio"));state.activeProfile=state.profiles[0].id;save();renderAll();toast("Persona eliminada")};
-$("clearData").onclick=()=>{if(!confirm("¿Borrar TODOS los perfiles, proyectos, registros y verificaciones de Brújula IA en este navegador? Esta acción no elimina otros sitios."))return;try{localStorage.removeItem(STORE);state=initial();renderAll();$("storageStatus").textContent="Datos eliminados";toast("Datos de Brújula IA eliminados")}catch(e){toast("No se pudieron eliminar los datos")}};
+$("manualImport").onchange=async()=>{const f=$("manualImport").files[0];$("manualImport").value="";if(!f)return;try{if(f.size>5*1024*1024)throw Error("El archivo supera 5 MB");const data=JSON.parse(await f.text());if(!validImport(data))throw Error("Formato de respaldo no válido");const count=data.profiles.reduce((n,p)=>n+p.projects.length,0);showActionDialog({title:"Importar respaldo",description:f.name+" · "+data.profiles.length+" persona(s) y "+count+" proyecto(s).",warning:"La importación reemplaza todos los datos actuales de Brújula IA en este navegador. Exporta primero un respaldo si quieres conservarlos.",confirm:"Importar y reemplazar",tone:"warning",action:()=>{state=normalise(data);save();renderAll();toast("Respaldo importado")}})}catch(e){toast("No se importó: "+e.message)}};
+$("deleteProfile").onclick=()=>{const owner=profile();showActionDialog({title:"Eliminar persona",description:'Se eliminará “'+owner.name+'” y sus '+owner.projects.length+' proyecto(s) de este navegador.',warning:"No afecta a las otras personas. Exporta un respaldo antes de confirmar si quieres conservar esta información.",confirm:"Eliminar persona",tone:"danger",action:()=>{state.profiles=state.profiles.filter(p=>p.id!==owner.id);if(!state.profiles.length)state.profiles.push(newProfile("Mi espacio"));state.activeProfile=state.profiles[0].id;save();renderAll();toast("Persona eliminada")}})};
+$("clearData").onclick=()=>{const count=state.profiles.reduce((n,p)=>n+p.projects.length,0);showActionDialog({title:"Eliminar todos los datos",description:"Vas a limpiar "+state.profiles.length+" persona(s), "+count+" proyecto(s), los registros de cuota y sus verificaciones de Brújula IA en este navegador.",warning:"Es una acción irreversible sin respaldo. No afecta otros sitios, GitHub ni otros dispositivos. Cancela y exporta si deseas conservar el contenido.",confirm:"Eliminar todos",tone:"danger",action:()=>{try{localStorage.removeItem(STORE);state=initial();renderAll();$("storageStatus").textContent="Datos eliminados";toast("Datos de Brújula IA eliminados")}catch(e){toast("No se pudieron eliminar los datos")}}})};
 renderCatalog();renderAll();if(!storageOK)$("storageStatus").textContent="Almacenamiento no disponible";else save();
 </script>
 </body>
